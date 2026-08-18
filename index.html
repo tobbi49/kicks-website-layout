@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kicks — we play football</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lacquer&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---- kicks tokens ---- */
+  :root{
+    --green:#6BA81F; --dark-green:#003D10; --ink:#1D1D1B; --white:#FFFFFF;
+    --font-display:'Lacquer', cursive;
+    --font-body:'Inter Tight', system-ui, sans-serif;
+    --container:1240px;
+    --hero-tint:#6BA81F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,video{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit;cursor:pointer}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;text-transform:lowercase;line-height:1.1}
+
+  /* kickback-style section rhythm */
+  section{padding:110px 0}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-bottom:26px}
+  .headline{font-size:clamp(1.9rem,4.4vw,3.3rem);text-align:center;max-width:24ch;margin:0 auto 22px;color:var(--ink)}
+  .sub{font-size:15px;text-align:center;max-width:62ch;margin:0 auto;color:#444}
+  .pill{display:inline-block;background:var(--ink);color:var(--white);font-weight:600;font-size:15px;padding:14px 28px;border-radius:99px;cursor:pointer;transition:background .2s,transform .12s}
+  .pill:hover{background:var(--dark-green);transform:translateY(-2px)}
+  .pill-green{background:var(--green)}
+  .scribble{position:absolute;pointer-events:none;opacity:.9}
+  .scribble path,.scribble circle,.scribble ellipse{fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---- nav ---- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;mix-blend-mode:normal;transition:background .3s}
+  nav.scrolled{background:rgba(255,255,255,.94);border-bottom:1px solid #e8e8e4}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:24px;letter-spacing:-.5px;color:var(--white)}
+  nav.scrolled .logo{color:var(--dark-green)}
+  .logo svg{width:30px;height:30px}
+  .nav-links{display:flex;gap:26px;font-size:15px;font-weight:600}
+  .nav-links a{color:var(--white)}
+  nav.scrolled .nav-links a{color:var(--ink)}
+  .nav-links a:hover{color:var(--green)!important}
+  @media(max-width:720px){.nav-links{gap:14px;font-size:13px}}
+
+  /* ---- hero ---- */
+  .hero{position:relative;height:100svh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .tint{position:absolute;inset:0;background:var(--hero-tint);opacity:.55;transition:background 1s ease}
+  .hero-content{position:relative;z-index:2;text-align:center;color:var(--white);padding:0 20px}
+  .hero-line{font-family:var(--font-body);font-weight:700;font-size:clamp(2.2rem,7vw,5.4rem);letter-spacing:-2px;line-height:1.15;display:flex;gap:.35em;justify-content:center;align-items:center;flex-wrap:wrap}
+  .verb-chip{display:inline-flex;justify-content:center;overflow:hidden;background:var(--hero-tint);border-radius:.18em;padding:.02em .25em .06em;min-width:4.6em;transition:background 1s ease;font-family:var(--font-display);letter-spacing:0;text-transform:lowercase}
+  .verb{display:inline-block}
+  .verb.roll{animation:roll .55s ease}
+  @keyframes roll{0%{transform:translateY(110%);opacity:0}100%{transform:translateY(0);opacity:1}}
+  .hero-sub{margin-top:26px;font-size:clamp(1rem,2vw,1.25rem);font-weight:500;opacity:.95}
+  .hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--white);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+
+  /* ---- mission ---- */
+  .mission{position:relative}
+  .mission p.body{font-size:15px;max-width:60ch;margin:18px auto 0;text-align:center;color:#444}
+
+  /* ---- programs: fifa cards ---- */
+  .fifa-row{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-top:60px}
+  .fifa-card{position:relative;width:300px;cursor:pointer;transition:transform .25s ease}
+  .fifa-card:hover{transform:translateY(-10px) rotate(-1deg)}
+  .fifa-shape{clip-path:polygon(8% 0,92% 0,100% 6%,100% 78%,50% 100%,0 78%,0 6%);padding:22px 20px 46px;color:var(--white)}
+  .fifa-player .fifa-shape{background:var(--green)}
+  .fifa-business .fifa-shape{background:var(--dark-green)}
+  .fifa-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+  .fifa-rating{font-family:var(--font-display);font-size:2.1rem;line-height:1}
+  .fifa-pos{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:right}
+  .fifa-img{height:250px;border-radius:8px;overflow:hidden;background:#00000022}
+  .fifa-img img{width:100%;height:100%;object-fit:cover}
+  .fifa-img .doodle-face{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .fifa-name{font-family:var(--font-display);font-size:1.6rem;text-align:center;margin-top:16px}
+  .fifa-stats{display:flex;justify-content:center;gap:18px;margin-top:10px;font-size:13px;font-weight:600}
+  .fifa-stats b{font-size:15px}
+  .fifa-hint{text-align:center;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:12px;opacity:.8}
+
+  /* ---- program overlay (75% expand) ---- */
+  .overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center}
+  .overlay.open{display:flex}
+  .overlay .backdrop{position:absolute;inset:0;background:rgba(29,29,27,.6)}
+  .panel{position:relative;width:75vw;max-width:1400px;height:86vh;background:var(--white);border-radius:18px;overflow-y:auto;padding:56px 48px;animation:panelIn .35s ease}
+  @media(max-width:900px){.panel{width:94vw;padding:32px 20px}}
+  @keyframes panelIn{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+  .panel .close{position:sticky;top:0;float:right;background:var(--ink);color:#fff;border:none;border-radius:99px;width:40px;height:40px;font-size:18px;cursor:pointer;z-index:5}
+  .panel .kicker{margin-top:6px}
+  .panel .headline{font-size:clamp(1.7rem,3vw,2.6rem)}
+
+  /* inner product cards — kickback style with expand-to-75% animation */
+  .prod-row{display:flex;gap:14px;margin-top:44px;align-items:stretch}
+  @media(max-width:900px){.prod-row{flex-direction:column}}
+  .prod{flex:1;min-width:0;cursor:pointer;transition:flex .5s cubic-bezier(.6,.05,.28,.91);border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .prod .ph{height:210px;flex-shrink:0;overflow:hidden}
+  .prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .prod:hover .ph img{transform:scale(1.05)}
+  .prod .ph .flat{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .prod-body{padding:20px}
+  .prod h3{font-size:1.5rem;color:var(--dark-green);margin-bottom:8px}
+  .prod p.short{font-size:14px;color:#444}
+  .prod .learn{font-size:14px;font-weight:600;margin-top:12px;display:inline-block;border-bottom:2px solid var(--green)}
+  .prod .full{display:none;margin-top:16px}
+  .prod-row.has-active .prod{flex:0 0 11%}
+  .prod-row.has-active .prod.active{flex:0 0 75%}
+  @media(max-width:900px){.prod-row.has-active .prod{flex:1}}
+  .prod-row.has-active .prod:not(.active) .prod-body{opacity:.25}
+  .prod.active .full{display:block;animation:fadeIn .5s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .full ul{padding-left:20px;font-size:14px;margin:10px 0}
+  .full .price{font-weight:700;color:var(--dark-green)}
+  .reg{margin-top:18px;border-top:2px solid #eee;padding-top:16px}
+  .reg .fields{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .reg input{flex:1;min-width:160px;font-family:var(--font-body);font-size:14px;padding:11px 14px;border:2px solid var(--ink);border-radius:8px}
+  .reg .note{font-size:12px;color:#8a8a84;margin-top:8px}
+
+  /* ---- testimonials: stadium seats ---- */
+  .testimonials{background:#F4F9EC}
+  .stadium{margin-top:54px;overflow-x:hidden}
+  .seat-row{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
+  .seat-row:nth-child(even){transform:translateX(26px)}
+  .seat{width:clamp(44px,7.2vw,86px);flex-shrink:0;cursor:pointer;transition:transform .2s}
+  .seat:hover{transform:translateY(-4px)}
+  .seat svg{width:100%;height:auto;display:block}
+  .seat text{font-family:var(--font-body);font-weight:700;letter-spacing:.5px}
+  @media(max-width:720px){.seat-row{gap:6px}.seat-row:nth-child(even){transform:translateX(14px)}}
+  .stadium-note{text-align:center;font-size:14px;color:#666;margin-top:26px}
+
+  /* ---- about: tactics board ---- */
+  .about{background:var(--ink);color:var(--white)}
+  .about .headline{color:var(--white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;align-items:start}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+  .board-wrap{position:sticky;top:90px}
+  @media(max-width:900px){.board-wrap{position:relative;top:0}}
+  .board{width:100%;max-width:460px;margin:0 auto;display:block}
+  .board .chalk{stroke:#ffffff;stroke-width:2;fill:none;opacity:.85}
+  .board .pt circle{fill:#1D1D1B;stroke:#fff;stroke-width:2.5;transition:all .3s}
+  .board .pt text{fill:#fff;font-family:var(--font-body);font-weight:700;font-size:15px;text-anchor:middle;dominant-baseline:central}
+  .board .pt.active circle{fill:var(--green);stroke:var(--green);r:20}
+  .board .route{stroke:var(--green);stroke-width:3;fill:none;stroke-dasharray:8 8;opacity:0;transition:opacity .4s}
+  .board .route.on{opacity:1}
+  .steps-col .step-block{min-height:52vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s;padding:20px 0}
+  .steps-col .step-block.active{opacity:1}
+  .step-block .n{font-family:var(--font-display);font-size:2.4rem;color:var(--green)}
+  .step-block h3{font-size:1.7rem;margin:8px 0 10px;color:var(--white)}
+  .step-block p{font-size:15px;color:#cfcfc9;max-width:44ch}
+
+  /* ---- contact (kickback prefooter style) ---- */
+  .contact{position:relative}
+  .contact .photo{width:min(560px,90%);margin:44px auto;border-radius:6px;overflow:hidden}
+  .contact .photo img{width:100%;height:auto}
+  .contact p.body{font-size:15px;text-align:center;max-width:52ch;margin:0 auto 30px;color:#444}
+  .contact .cta-row{text-align:center}
+  .contact .email-line{display:flex;justify-content:center;gap:0;max-width:480px;margin:34px auto 0;border-bottom:2px solid var(--ink);padding-bottom:8px}
+  .contact .email-line input{flex:1;border:none;outline:none;font-family:var(--font-body);font-size:15px;padding:6px 4px}
+  .contact .email-line button{border:none;background:none;font-family:var(--font-body);font-weight:700;font-size:15px;cursor:pointer}
+
+  /* ---- footer ---- */
+  footer{background:var(--ink);color:var(--white);padding:80px 0 30px;overflow:hidden}
+  .foot-word{font-family:var(--font-body);font-weight:700;font-size:clamp(6rem,24vw,22rem);line-height:.85;letter-spacing:-.04em;text-align:center;color:var(--white);user-select:none}
+  .foot-word span{color:var(--green)}
+  .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#9a9a94;margin-top:50px;padding-top:22px;border-top:1px solid #3a3a38}
+  .foot-row a:hover{color:var(--green)}
+
+  .mockup-badge{position:fixed;bottom:16px;left:16px;z-index:99;background:var(--ink);color:var(--white);font-size:12px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--green);opacity:.92}
+  .mockup-badge span{color:var(--green)}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <a class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 8 q7 -3 8 4 q0 6 -7 5 q-4 -1 -1 -9"/><path d="M36 18 q-6 8 -2 14"/><path d="M34 32 q-8 6 -14 14"/><path d="M35 31 q6 7 4 16"/><path d="M37 20 q-9 1 -15 8"/><path d="M36 22 q8 3 11 10"/><ellipse cx="14" cy="38" rx="5" ry="4.5"/></g></svg>
+    kicks
+  </a>
+  <div class="nav-links">
+    <a href="#programs">programs</a>
+    <a href="#testimonials">testimonials</a>
+    <a href="#about">about us</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <video src="assets/hero.mp4" autoplay muted loop playsinline></video>
+  <div class="tint" id="heroTint"></div>
+  <div class="hero-content">
+    <div class="hero-line">
+      <span>We</span>
+      <span class="verb-chip" id="verbChip"><span class="verb" id="verb">play</span></span>
+      <span>football</span>
+    </div>
+    <p class="hero-sub">Vienna's community of playing, organizing and filming the game.</p>
+  </div>
+  <div class="hero-scroll">scroll ↓</div>
+</header>
+
+<!-- ============ MISSION & VISION ============ -->
+<section class="mission" id="mission">
+  <svg class="scribble" style="top:70px;left:6%;width:120px;height:120px" viewBox="0 0 100 100"><path d="M20 80 q10 -40 30 -44 q22 -4 18 16 q-3 18 -22 14 q-16 -3 -8 -22" stroke="#6BA81F" stroke-width="4"/><path d="M62 34 l14 -10 m-4 12 l8 -16" stroke="#6BA81F" stroke-width="4"/></svg>
+  <svg class="scribble" style="bottom:40px;right:7%;width:110px;height:110px" viewBox="0 0 100 100"><g stroke="#003D10" stroke-width="4"><circle cx="52" cy="16" r="7"/><path d="M50 24 q-5 9 0 16"/><path d="M48 40 q-8 9 -13 18"/><path d="M50 39 q7 8 6 19"/><path d="M50 26 l-13 4 m13 -4 l11 7"/><ellipse cx="30" cy="60" rx="5" ry="4.5"/></g></svg>
+  <div class="wrap">
+    <div class="kicker">mission and vision</div>
+    <h2 class="headline">we bring vienna together through sport — and capture the feeling.</h2>
+    <p class="body">Kicks ain't no club. No coach yelling at you. No tryouts. No egos. We create spaces where students, workers and companies play, connect and feel human again — and we build the events and media that carry that energy further.</p>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section id="programs" style="padding-top:40px">
+  <div class="wrap">
+    <div class="kicker">programs</div>
+    <h2 class="headline">who's playing today?</h2>
+    <p class="sub">Pick your card. Each one opens its own world — with everything you need to join, book or build with us.</p>
+
+    <div class="fifa-row">
+      <!-- player card -->
+      <div class="fifa-card fifa-player" onclick="openProgram('player')">
+        <div class="fifa-shape">
+          <div class="fifa-top"><div class="fifa-rating">99</div><div class="fifa-pos">kix<br>vienna</div></div>
+          <div class="fifa-img"><img src="assets/dsc07257.jpg" alt="Kicks player"></div>
+          <div class="fifa-name">player solutions</div>
+          <div class="fifa-stats"><span><b>99</b> fun</span><span><b>90</b> pas</span><span><b>85</b> sho</span></div>
+          <div class="fifa-hint">tap to open</div>
+        </div>
+      </div>
+      <!-- business card -->
+      <div class="fifa-card fifa-business" onclick="openProgram('business')">
+        <div class="fifa-shape">
+          <div class="fifa-top"><div class="fifa-rating">99</div><div class="fifa-pos">kix<br>b2b</div></div>
+          <div class="fifa-img"><div class="doodle-face">
+            <!-- stick figure in black tie -->
+            <svg viewBox="0 0 100 120" style="width:70%;height:90%"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="18" r="10"/><path d="M50 30 v34"/><path d="M50 36 l-20 14 m20 -14 l20 14"/><path d="M50 64 l-14 34 m14 -34 l14 34"/></g><g fill="#003D10" stroke="none"><path d="M50 32 l-6 6 6 5 6 -5 z"/><path d="M47 44 l3 20 3 -20 -3 -4 z"/></g></svg>
+          </div></div>
+          <div class="fifa-name">business solutions</div>
+          <div class="fifa-stats"><span><b>99</b> roi</span><span><b>95</b> hr</span><span><b>92</b> vib</span></div>
+          <div class="fifa-hint">tap to open</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAM OVERLAYS ============ -->
+<!-- PLAYER -->
+<div class="overlay" id="ov-player">
+  <div class="backdrop" onclick="closeProgram('player')"></div>
+  <div class="panel">
+    <button class="close" onclick="closeProgram('player')">✕</button>
+    <div class="kicker">player solutions</div>
+    <h2 class="headline">just come and play.</h2>
+    <p class="sub">Everything a player needs — weekly games, events worth showing up for, and the content that makes you look good.</p>
+    <div class="prod-row" id="row-player">
+      <!-- games -->
+      <div class="prod" onclick="expandProd(event,this,'row-player')">
+        <div class="ph"><img src="assets/dsc07200.jpg" alt="Kicks games"></div>
+        <div class="prod-body">
+          <h3>games</h3>
+          <p class="short">Weekly football, volleyball &amp; basketball sessions. All levels, no drama.</p>
+          <span class="learn">learn more</span>
+          <div class="full">
+            <ul>
+              <li><b>Schedule:</b> every Sunday 9:00 · 8v8 · public pitch at Alte Donau (more days as we grow)</li>
+              <li><b>Price:</b> <span class="price">€10 football · €8 volleyball</span> — fixed, pay per game</li>
+              <li><b>How it works:</b> 1.5 hrs, bibs, music, line-ups announced before, photos in the chat same evening</li>
+              <li><b>Player stories:</b> every regular gets their moment on camera</li>
+            </ul>
+            <div class="reg">
+              <b>register for the next session</b>
+              <div class="fields"><input placeholder="name"><input placeholder="phone / instagram"></div>
+              <a class="pill pill-green">book my spot</a>
+              <p class="note">mockup — registration links to Spond in production</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- events -->
+      <div class="prod" onclick="expandProd(event,this,'row-player')">
+        <div class="ph"><img src="assets/img_3898.jpg" alt="Kicks events"></div>
+        <div class="prod-body">
+          <h3>events</h3>
+          <p class="short">Show Days, FIFA nights, street football — the loud side of Kicks.</p>
+          <span class="learn">learn more</span>
+          <div class="full">
+            <ul>
+              <li><b>Show Day:</b> 4 hours, 2 pitches, judges, music, filming, awards — first one 27 Sep 2026</li>
+              <li><b>FIFA night:</b> console tournament, brackets, prizes, trash talk welcome</li>
+              <li><b>Street football:</b> pop-up cage games around Vienna (in planning)</li>
+            </ul>
+            <div class="reg">
+              <b>get notified about the next event</b>
+              <div class="fields"><input placeholder="email"></div>
+              <a class="pill pill-green">count me in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- media -->
+      <div class="prod" onclick="expandProd(event,this,'row-player')">
+        <div class="ph"><div class="flat" style="background:var(--ink)">
+          <svg viewBox="0 0 100 100" style="width:100px;height:100px"><g fill="none" stroke="#6BA81F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="16" r="7"/><path d="M60 24 q-5 9 0 17"/><path d="M58 41 q-8 9 -13 19"/><path d="M60 40 q8 8 7 19"/><path d="M60 27 l-16 3"/><path d="M44 30 l4 -6"/></g></svg>
+        </div></div>
+        <div class="prod-body">
+          <h3>media solutions</h3>
+          <p class="short">Highlights, portraits, reels — you play, we make it look cinematic.</p>
+          <span class="learn">learn more</span>
+          <div class="full">
+            <ul>
+              <li>Matchday highlight reels &amp; same-evening raw photos in the chat</li>
+              <li>Personal highlight edits on request</li>
+              <li>Your goals, your celebrations — tagged and shareable</li>
+            </ul>
+            <div class="reg">
+              <b>want a personal edit?</b>
+              <div class="fields"><input placeholder="instagram handle"></div>
+              <a class="pill pill-green">talk to media team</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUSINESS -->
+<div class="overlay" id="ov-business">
+  <div class="backdrop" onclick="closeProgram('business')"></div>
+  <div class="panel">
+    <button class="close" onclick="closeProgram('business')">✕</button>
+    <div class="kicker">business solutions</div>
+    <h2 class="headline">your team, out of the office.</h2>
+    <p class="sub">Three ways companies work with Kicks — from one matchday to a full season to a full brand.</p>
+    <div class="prod-row" id="row-business">
+      <!-- business games -->
+      <div class="prod" onclick="expandProd(event,this,'row-business')">
+        <div class="ph"><img src="assets/dsc07359.jpg" alt="Business games"></div>
+        <div class="prod-body">
+          <h3>business games</h3>
+          <p class="short">Your company plays on our regular sessions — a team slot, not headcount.</p>
+          <span class="learn">learn more</span>
+          <div class="full">
+            <ul>
+              <li><b>Block:</b> 8 places = one team · <span class="price">€16 per slot</span></li>
+              <li><b>Packages:</b> 4 / 6 / 8 games — <span class="price">€512 / €740 / €980</span></li>
+              <li>Only five show up? We fill your squad from the community — free</li>
+              <li>HR report, team photos, stats for your people</li>
+            </ul>
+            <div class="reg">
+              <b>request a package offer</b>
+              <div class="fields"><input placeholder="company"><input placeholder="work email"></div>
+              <a class="pill pill-green">get the offer</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- events -->
+      <div class="prod" onclick="expandProd(event,this,'row-business')">
+        <div class="ph"><img src="assets/dsc07612.jpg" alt="Corporate events"></div>
+        <div class="prod-body">
+          <h3>events</h3>
+          <p class="short">Show Days for one great day. Corporate League for a whole season.</p>
+          <span class="learn">learn more</span>
+          <div class="full">
+            <ul>
+              <li><b>Show Day:</b> 4 hours, several companies, judge, music, filming, awards — <span class="price">~€400 per team</span>, one-off</li>
+              <li><b>Corporate League:</b> one company, one 7-a-side team, full autumn season — <span class="price">€995 per team</span>, 12 pilot places</li>
+              <li>Turnkey: pitch, officials, streaming, foodtruck, DJ, kids' corner, company portal</li>
+            </ul>
+            <div class="reg">
+              <b>reserve a team place</b>
+              <div class="fields"><input placeholder="company"><input placeholder="contact name"><input placeholder="work email"></div>
+              <a class="pill pill-green">reserve your team place</a>
+              <p class="note">mockup — wired to lead form (Formspree) in production</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- media outsource -->
+      <div class="prod" onclick="expandProd(event,this,'row-business')">
+        <div class="ph"><div class="flat" style="background:var(--dark-green)">
+          <svg viewBox="0 0 100 100" style="width:100px;height:100px"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 70 q10 -36 28 -40 q20 -4 17 15 q-3 16 -20 13 q-14 -3 -7 -20" /><path d="M58 32 l13 -9 m-4 11 l8 -14"/></g></svg>
+        </div></div>
+        <div class="prod-body">
+          <h3>media outsource</h3>
+          <p class="short">Our studio for your brand — content, video, socials, email.</p>
+          <span class="learn">learn more</span>
+          <div class="full">
+            <ul>
+              <li><b>Social:</b> strategy, content, community management, paid campaigns</li>
+              <li><b>Video:</b> reels, interviews, podcasts, promo</li>
+              <li><b>Email:</b> campaigns, automations, CRM</li>
+              <li>We built the Kicks brand — we'll build yours</li>
+            </ul>
+            <div class="reg">
+              <b>tell us about your brand</b>
+              <div class="fields"><input placeholder="company"><input placeholder="work email"></div>
+              <a class="pill pill-green">work with us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <div class="kicker">testimonials</div>
+    <h2 class="headline">every seat has a story.</h2>
+    <p class="sub">Players' stories live here — told from the stands.</p>
+    <div class="stadium" id="stadium"></div>
+    <p class="stadium-note">stories coming soon — this section fills as the community talks.</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT US ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--green)">about us</div>
+    <h2 class="headline">our game plan.</h2>
+    <div class="about-grid">
+      <div class="board-wrap">
+        <svg class="board" viewBox="0 0 460 640" aria-label="Kicks tactics board">
+          <!-- pitch chalk lines -->
+          <rect x="10" y="10" width="440" height="620" rx="8" class="chalk"/>
+          <line x1="10" y1="320" x2="450" y2="320" class="chalk"/>
+          <circle cx="230" cy="320" r="56" class="chalk"/>
+          <rect x="130" y="10" width="200" height="80" class="chalk"/>
+          <rect x="175" y="10" width="110" height="36" class="chalk"/>
+          <rect x="130" y="550" width="200" height="80" class="chalk"/>
+          <rect x="175" y="594" width="110" height="36" class="chalk"/>
+          <path d="M170 90 a60 60 0 0 0 120 0" class="chalk"/>
+          <path d="M170 550 a60 60 0 0 1 120 0" class="chalk"/>
+          <!-- routes -->
+          <path id="r1" class="route" d="M120 560 C 90 480, 150 460, 200 430"/>
+          <path id="r2" class="route" d="M200 430 C 260 390, 300 380, 330 330"/>
+          <path id="r3" class="route" d="M330 330 C 350 270, 260 250, 210 230"/>
+          <path id="r4" class="route" d="M210 230 C 150 200, 200 140, 240 110"/>
+          <!-- points -->
+          <g class="pt" id="p0"><circle cx="120" cy="560" r="17"/><text x="120" y="560">1</text></g>
+          <g class="pt" id="p1"><circle cx="200" cy="430" r="17"/><text x="200" y="430">2</text></g>
+          <g class="pt" id="p2"><circle cx="330" cy="330" r="17"/><text x="330" y="330">3</text></g>
+          <g class="pt" id="p3"><circle cx="210" cy="230" r="17"/><text x="210" y="230">4</text></g>
+          <g class="pt" id="p4"><circle cx="240" cy="110" r="17"/><text x="240" y="110">5</text></g>
+        </svg>
+      </div>
+      <div class="steps-col" id="stepsCol">
+        <div class="step-block" data-step="0">
+          <div class="n">1</div>
+          <h3>kick-off</h3>
+          <p>It started with a ball, a public pitch at Alte Donau and a WhatsApp group. Sunday football, just for fun — no leagues, no coaches.</p>
+        </div>
+        <div class="step-block" data-step="1">
+          <div class="n">2</div>
+          <h3>the community grows</h3>
+          <p>~400 people now play football, volleyball and basketball with us. Students after class, workers after shift, creatives after their quarterly depression.</p>
+        </div>
+        <div class="step-block" data-step="2">
+          <div class="n">3</div>
+          <h3>three streams form</h3>
+          <p>Games, Events, Media — one brand with three ways to play. What we learned on the pitch became products companies can buy.</p>
+        </div>
+        <div class="step-block" data-step="3">
+          <div class="n">4</div>
+          <h3>businesses join the game</h3>
+          <p>Show Days, business packages and the Corporate League bring Vienna companies onto the pitch — season after season.</p>
+        </div>
+        <div class="step-block" data-step="4">
+          <div class="n">5</div>
+          <h3>goal: vienna's home of play</h3>
+          <p>The plan: be the city's default answer to "where do we play?" — for people and companies alike. Then the next city.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <svg class="scribble" style="top:90px;left:8%;width:110px;height:110px" viewBox="0 0 100 100"><path d="M18 78 q8 -36 28 -40 q22 -4 18 15 q-3 17 -21 13 q-15 -3 -7 -20" stroke="#6BA81F" stroke-width="4"/><path d="M60 32 l13 -9 m-4 11 l8 -14" stroke="#6BA81F" stroke-width="4"/></svg>
+  <svg class="scribble" style="bottom:120px;right:6%;width:120px;height:120px" viewBox="0 0 100 100"><g stroke="#003D10" stroke-width="4"><path d="M30 30 l40 40 m-40 0 l40 -40"/><circle cx="50" cy="50" r="34"/></g></svg>
+  <div class="wrap">
+    <div class="kicker">contact</div>
+    <h2 class="headline">the next game is waiting for you. joining in?</h2>
+    <div class="photo"><img src="assets/img_3915.jpg" alt="Kicks community"></div>
+    <p class="body">A game, an event, a brand — or just curiosity. Write us and we'll take it from there.</p>
+    <div class="cta-row"><a class="pill" href="mailto:hi@kicks.vienna">say hi</a></div>
+    <div class="email-line">
+      <input type="email" placeholder="Email">
+      <button>Submit</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-word">kicks<span>.</span></div>
+    <div class="foot-row">
+      <span>kicks © 2026 — every sunday football club · vienna</span>
+      <span><a>instagram</a> · <a>whatsapp</a> · <a>tiktok</a></span>
+      <span><a>privacy</a> · <a>imprint</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mockup-badge">kicks website · <span>layout mockup v2</span></div>
+
+<script>
+  /* ---- nav background on scroll ---- */
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>innerHeight*0.8));
+
+  /* ---- hero verb cycle: word + its background change together ---- */
+  const verbs=[{w:'play',c:'#6BA81F'},{w:'organize',c:'#003D10'},{w:'film',c:'#1D1D1B'}];
+  let vi=0;
+  const verbEl=document.getElementById('verb'), chip=document.getElementById('verbChip'), tint=document.getElementById('heroTint');
+  setInterval(()=>{
+    vi=(vi+1)%verbs.length;
+    verbEl.classList.remove('roll'); void verbEl.offsetWidth;
+    verbEl.textContent=verbs[vi].w;
+    verbEl.classList.add('roll');
+    chip.style.background=verbs[vi].c;
+    tint.style.background=verbs[vi].c;
+  },2400);
+
+  /* ---- program overlays ---- */
+  function openProgram(k){document.getElementById('ov-'+k).classList.add('open');document.body.style.overflow='hidden'}
+  function closeProgram(k){
+    const ov=document.getElementById('ov-'+k);
+    ov.classList.remove('open');document.body.style.overflow='';
+    ov.querySelectorAll('.prod-row').forEach(r=>{r.classList.remove('has-active');r.querySelectorAll('.prod').forEach(p=>p.classList.remove('active'))});
+  }
+  addEventListener('keydown',e=>{if(e.key==='Escape'){closeProgram('player');closeProgram('business')}});
+
+  /* ---- kickback-style card expand to 75% ---- */
+  function expandProd(ev,el,rowId){
+    const row=document.getElementById(rowId);
+    if(el.classList.contains('active')){el.classList.remove('active');row.classList.remove('has-active');return}
+    row.querySelectorAll('.prod').forEach(p=>p.classList.remove('active'));
+    el.classList.add('active');row.classList.add('has-active');
+    el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  /* ---- stadium seats ---- */
+  const stadium=document.getElementById('stadium');
+  const ROWS=4, COLS=10, soonR=1, soonC=5;
+  const seatSVG=(white,label)=>`
+    <svg viewBox="0 0 100 100">
+      <path d="M18 12 q32 -10 64 0 l-6 44 q-26 8 -52 0 z" fill="${white?'#fff':'#003D10'}" stroke="${white?'#c9c9c2':'#002a0b'}" stroke-width="2"/>
+      <path d="M12 60 q38 12 76 0 l-4 24 q-34 10 -68 0 z" fill="${white?'#f1f1ec':'#00500f'}" stroke="${white?'#c9c9c2':'#002a0b'}" stroke-width="2"/>
+      <text x="50" y="38" font-size="${white?13:14}" fill="${white?'#003D10':'#ffffff'}" text-anchor="middle">${label}</text>
+    </svg>`;
+  let html='';
+  for(let r=0;r<ROWS;r++){
+    html+='<div class="seat-row">';
+    for(let c=0;c<COLS;c++){
+      const soon=(r===soonR&&c===soonC);
+      html+=`<div class="seat" title="${soon?'your story soon':'kicks story'}">${seatSVG(soon,soon?'SOON…':'kicks')}</div>`;
+    }
+    html+='</div>';
+  }
+  stadium.innerHTML=html;
+
+  /* ---- about: tactics scrollytelling ---- */
+  const blocks=[...document.querySelectorAll('.step-block')];
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const i=+en.target.dataset.step;
+        blocks.forEach(b=>b.classList.toggle('active',b===en.target));
+        for(let k=0;k<5;k++)document.getElementById('p'+k).classList.toggle('active',k===i);
+        for(let k=1;k<=4;k++)document.getElementById('r'+k).classList.toggle('on',k<=i);
+      }
+    });
+  },{rootMargin:'-40% 0px -40% 0px'});
+  blocks.forEach(b=>obs.observe(b));
+</script>
+</body>
+</html>
